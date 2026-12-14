@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { DADOS } from '../data/dados'
 import { useTilt } from '../hooks/useTilt'
+import { abrirMailto, enviarMensagem } from '../lib/contato'
 import { cx } from '../lib/utils'
 import type { Rede } from '../types'
 import { MailIcon, PhoneIcon, PinIcon, SOCIAL_ICONS } from './icons'
@@ -20,6 +21,8 @@ const CAMPOS: { k: Campo; label: string; erro: string; type?: string; autoComple
 export function Contact({ toast }: { toast: (msg: string) => void }) {
   const [values, setValues] = useState(VAZIO)
   const [errors, setErrors] = useState<Partial<Record<Campo, boolean>>>({})
+  const [sending, setSending] = useState(false)
+  const [honey, setHoney] = useState('')
   const submitRef = useTilt<HTMLButtonElement>('magnetic')
 
   const copy = () => {
@@ -29,22 +32,31 @@ export function Contact({ toast }: { toast: (msg: string) => void }) {
     )
   }
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault()
     const bad: Partial<Record<Campo, boolean>> = {}
     for (const { k } of CAMPOS) {
       const v = values[k].trim()
       bad[k] = !v || (k === 'email' && !EMAIL_RE.test(v))
     }
+    if (sending) return
     setErrors(bad)
     if (Object.values(bad).some(Boolean)) {
       toast('Preencha os campos destacados')
       return
     }
-    const body = `${values.msg}\n\n— ${values.name} (${values.email})`
-    location.href = `mailto:${DADOS.email}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`
-    toast('Abrindo seu app de e-mail…')
-    setValues(VAZIO)
+    const mensagem = { ...values, honey }
+    setSending(true)
+    try {
+      await enviarMensagem(mensagem)
+      toast('Mensagem enviada! Respondo em até 48h.')
+      setValues(VAZIO)
+    } catch {
+      toast('Não foi possível enviar. Abrindo seu app de e-mail…')
+      abrirMailto(mensagem)
+    } finally {
+      setSending(false)
+    }
   }
 
   const field = ({ k, label, erro, type, autoComplete }: (typeof CAMPOS)[number]) => {
@@ -113,8 +125,18 @@ export function Contact({ toast }: { toast: (msg: string) => void }) {
           <p>Conte um pouco sobre o seu projeto ou oportunidade. Respondo em até 48h.</p>
           <div className="row">{CAMPOS.slice(0, 2).map(field)}</div>
           {CAMPOS.slice(2).map(field)}
-          <button className="btn" type="submit" ref={submitRef}>
-            Enviar mensagem →
+          <input
+            type="text"
+            name="_honey"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ display: 'none' }}
+            value={honey}
+            onChange={(e) => setHoney(e.target.value)}
+          />
+          <button className="btn" type="submit" ref={submitRef} disabled={sending} aria-busy={sending}>
+            {sending ? 'Enviando…' : 'Enviar mensagem →'}
           </button>
         </Reveal>
       </div>
