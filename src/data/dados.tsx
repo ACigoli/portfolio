@@ -3,12 +3,16 @@
    Troque os textos entre aspas e o site se atualiza sozinho.
    ===================================================================== */
 import type { Dados } from '../types'
-import matos1 from '../assets/previews/0-1.jpg'
-import matos2 from '../assets/previews/0-2.jpg'
-import tecnoos1 from '../assets/previews/1-1.jpg'
-import tecnoos2 from '../assets/previews/1-2.jpg'
-import lifeeleva1 from '../assets/previews/3-1.jpg'
-import lifeeleva2 from '../assets/previews/3-2.jpg'
+import matos1 from '../assets/previews/matos-1.jpg'
+import matos2 from '../assets/previews/matos-2.jpg'
+import matos3 from '../assets/previews/matos-3.jpg'
+import matos4 from '../assets/previews/matos-4.jpg'
+import tecnoos1 from '../assets/previews/tecnoos-1.jpg'
+import tecnoos2 from '../assets/previews/tecnoos-2.jpg'
+import tecnoos3 from '../assets/previews/tecnoos-3.jpg'
+import lifeeleva1 from '../assets/previews/lifeeleva-1.jpg'
+import lifeeleva2 from '../assets/previews/lifeeleva-2.jpg'
+import lifeeleva3 from '../assets/previews/lifeeleva-3.jpg'
 import redecampo1 from '../assets/previews/redecampo-1.jpg'
 import redecampo2 from '../assets/previews/redecampo-2.jpg'
 import comunidades1 from '../assets/previews/comunidades-1.jpg'
@@ -124,13 +128,13 @@ export const DADOS: Dados = {
       titulo: 'Matos Advogados: sistema interno e automações', categorias: ['Automação', 'IA', 'Full Stack'], cor: ['#e3142c', '#2a0a10'],
       descricao: 'Site público e sistema interno de um escritório de advocacia. CRM em quadro, clientes, agenda integrada ao Google Agenda e Meet, audiências, tarefas e prazos, financeiro com cobranças pelo Asaas e documentos cifrados com assinatura pelo ZapSign. Automações: as publicações da AASP são buscadas a cada 2 horas, distribuídas pela regra do tribunal e ligadas ao cliente pelo número do processo; o Estúdio de peças usa IA para ler os documentos do cliente e redigir a minuta em .docx; as reuniões são gravadas, transcritas e resumidas; e um conector MCP deixa o Claude de cada advogado ler e tratar publicações direto do sistema.',
       tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Claude API', 'OpenAI', 'MCP', 'Fly.io', 'Cloudflare'], demo: '', codigo: '',
-      previews: [matos1, matos2],
+      previews: [matos1, matos2, matos3, matos4],
     },
     {
       titulo: 'TecnoOS: gestão para assistências técnicas', categorias: ['Full Stack', 'SaaS', 'Automação'], cor: ['#3b3f46', '#e3142c'],
       descricao: 'Sistema completo para quem conserta eletrônicos: ordens de serviço com status e histórico, envio do status ao cliente pelo WhatsApp com a mensagem pronta, portal para o cliente acompanhar o conserto, estoque, vendas, caixa, contas a receber, garantias, lembretes, relatórios, etiquetas com código de barras e PDFs.',
       tags: ['React', 'Zustand', 'Recharts', 'Node.js', 'TypeScript', 'Prisma', 'PostgreSQL'], demo: '', codigo: '',
-      previews: [tecnoos1, tecnoos2],
+      previews: [tecnoos1, tecnoos2, tecnoos3],
     },
     {
       titulo: 'Rede Campo', categorias: ['Mobile', 'Full Stack'], cor: ['#e3142c', '#0c0d0f'],
@@ -142,7 +146,7 @@ export const DADOS: Dados = {
       titulo: 'LifeEleva: finanças pessoais', categorias: ['SaaS', 'Full Stack'], cor: ['#8a8d93', '#121418'],
       descricao: 'App de finanças pessoais que junta contas, cartões e parcelas, contas fixas, metas e investimentos e mostra quanto sobra até o fim do mês. Plano grátis e Pro, com assinatura e cobrança recorrente pelo Mercado Pago (webhooks), cupons de parceiros e login pelo Supabase.',
       tags: ['React', 'TypeScript', 'Supabase', 'Node.js', 'Mercado Pago', 'Fly.io', 'Cloudflare'], demo: '', codigo: '',
-      previews: [lifeeleva1, lifeeleva2],
+      previews: [lifeeleva1, lifeeleva2, lifeeleva3],
     },
     {
       titulo: 'Portais e bots para comunidades no Discord', categorias: ['Automação', 'Full Stack'], cor: ['#24272d', '#e3142c'],
