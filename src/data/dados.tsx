@@ -9,6 +9,18 @@ import tecnoos1 from '../assets/previews/1-1.jpg'
 import tecnoos2 from '../assets/previews/1-2.jpg'
 import lifeeleva1 from '../assets/previews/3-1.jpg'
 import lifeeleva2 from '../assets/previews/3-2.jpg'
+import redecampo1 from '../assets/previews/redecampo-1.jpg'
+import redecampo2 from '../assets/previews/redecampo-2.jpg'
+import comunidades1 from '../assets/previews/comunidades-1.jpg'
+import comunidades2 from '../assets/previews/comunidades-2.jpg'
+import comunidades3 from '../assets/previews/comunidades-3.jpg'
+import cnlcord1 from '../assets/previews/cnlcord-1.jpg'
+import cnlcord2 from '../assets/previews/cnlcord-2.jpg'
+import cnlfinance1 from '../assets/previews/cnlfinance-1.jpg'
+import cnlfinance2 from '../assets/previews/cnlfinance-2.jpg'
+import cnlfinance3 from '../assets/previews/cnlfinance-3.jpg'
+import swagger1 from '../assets/previews/swagger-1.jpg'
+import swagger2 from '../assets/previews/swagger-2.jpg'
 
 export const DADOS: Dados = {
   nome: 'Alexsandro Cigoli',
@@ -124,6 +136,7 @@ export const DADOS: Dados = {
       titulo: 'Rede Campo', categorias: ['Mobile', 'Full Stack'], cor: ['#e3142c', '#0c0d0f'],
       descricao: 'Plataforma de venda direta entre produtores rurais e consumidores, criada no estágio e TCC em parceria com o IDR-Paraná. App em Flutter e API em Node.js/TypeScript com PostgreSQL: 12 módulos, mais de 60 endpoints REST documentados com Swagger, autenticação JWT e deploy em Linux com PM2 e Apache.',
       tags: ['Flutter', 'Node.js', 'TypeScript', 'PostgreSQL', 'Swagger', 'JWT', 'PM2'], demo: '', codigo: '',
+      previews: [redecampo1, redecampo2],
     },
     {
       titulo: 'LifeEleva: finanças pessoais', categorias: ['SaaS', 'Full Stack'], cor: ['#8a8d93', '#121418'],
@@ -135,11 +148,13 @@ export const DADOS: Dados = {
       titulo: 'Portais e bots para comunidades no Discord', categorias: ['Automação', 'Full Stack'], cor: ['#24272d', '#e3142c'],
       descricao: 'Sistemas para comunidades de jogos (SPEED e GRA). Bots que automatizam registro e aprovação de membros, promoções, advertências, ausências e controle de horas em serviço, com avisos automáticos. Portais web com login pelo Discord, painel de membros, recrutamento, conquistas, comprovantes e área administrativa.',
       tags: ['Python', 'discord.py', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Node.js', 'Cloudflare R2'], demo: '', codigo: '',
+      previews: [comunidades1, comunidades2, comunidades3],
     },
     {
       titulo: 'CNLcord', categorias: ['Desktop', 'Full Stack'], cor: ['#3b3f46', '#0c0d0f'],
       descricao: 'Um "mini Discord" para desktop: contas, servidores com convite, cargos com permissões, canais de texto e voz, chat em tempo real e chamadas de voz com compartilhamento de tela P2P via WebRTC.',
       tags: ['Tauri', 'React', 'TypeScript', 'WebSocket', 'WebRTC', 'Prisma'], demo: '', codigo: '',
+      previews: [cnlcord1, cnlcord2],
     },
     {
       titulo: 'Bot Ascend', categorias: ['Automação'], cor: ['#e3142c', '#121418'],
@@ -150,6 +165,7 @@ export const DADOS: Dados = {
       titulo: 'CNL Finance', categorias: ['Full Stack'], cor: ['#e9e9ea', '#3b3f46'],
       descricao: 'Controle financeiro entre amigos: transações, cartões, empréstimos, assinaturas, contas a pagar, metas e investimentos.',
       tags: ['React', 'Tailwind', 'Node.js', 'TypeScript', 'Prisma', 'PostgreSQL'], demo: '', codigo: '',
+      previews: [cnlfinance1, cnlfinance2, cnlfinance3],
     },
     {
       titulo: 'Manejo App', categorias: ['Mobile'], cor: ['#3b3f46', '#0c0d0f'],
@@ -160,6 +176,7 @@ export const DADOS: Dados = {
       titulo: 'Swagger Example', categorias: ['API'], cor: ['#3b3f46', '#e3142c'],
       descricao: 'Exemplo de documentação de API com Swagger, feito para a disciplina de Tecnologia em Desenvolvimento de Sistemas.',
       tags: ['TypeScript', 'Swagger', 'API REST'], demo: '', codigo: 'https://github.com/ACigoli/Swagger_example',
+      previews: [swagger1, swagger2],
     },
   ],
 }
