@@ -1,6 +1,6 @@
 # Portfólio — Alexsandro Cigoli
 
-Site pessoal em **React + TypeScript + Vite**, publicado no Cloudflare (Workers com arquivos estáticos): https://portfolio.cigoli.workers.dev
+Site pessoal em **React + TypeScript + Vite**, publicado no Cloudflare Pages: https://portfolio-cigoli.pages.dev
 
 ## Rodar localmente
 
@@ -16,7 +16,7 @@ Imagens em `src/assets/`; o currículo em `public/Curriculo_Alexsandro_Cigoli.pd
 
 ## Publicação
 
-Cada push na branch `main` dispara o build automático no Cloudflare
-(`npm run build` → `npx wrangler deploy`), conforme [`wrangler.jsonc`](wrangler.jsonc).
+Cada push na branch `main` dispara o build automático no Cloudflare Pages
+(`npm run build` → publica `dist/`). Outras branches geram uma prévia com endereço próprio.
 
 Publicar manualmente: `npm run deploy`.
