@@ -1,0 +1,11 @@
+// Publicação no Cloudflare (Workers com arquivos estáticos).
+// A cada push na branch main, o Cloudflare roda "npm run build" e depois
+// "npx wrangler deploy", que envia a pasta dist.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
