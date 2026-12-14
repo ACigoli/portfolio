@@ -1,8 +1,12 @@
-// Publicação no Cloudflare Pages (projeto "portfolio", ligado ao GitHub).
-// A cada push na branch main, o Cloudflare roda "npm run build" e publica a pasta dist.
-// Outras branches geram uma prévia com endereço próprio.
+// Publicação no Cloudflare (Workers com arquivos estáticos) → https://portfolio.cigoli.workers.dev
+// O Cloudflare roda "npm run build" e depois "npx wrangler deploy", que envia a pasta dist.
 {
   "name": "portfolio",
-  "pages_build_output_dir": "./dist",
-  "compatibility_date": "2026-12-01"
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    // Endereços que não são arquivos devolvem o index.html
+    "not_found_handling": "single-page-application"
+  }
 }
