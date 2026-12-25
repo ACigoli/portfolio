@@ -30,6 +30,8 @@ export interface Projeto {
   tags: string[]
   demo: string
   codigo: string
+  /** Link para baixar o app Android (opcional). */
+  app?: string
   /** Imagem de capa no lugar da arte gerada (opcional). */
   imagem?: string
   /** Mockups ilustrativos: o primeiro vira capa do card; o modal mostra todos. */

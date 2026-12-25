@@ -66,6 +66,11 @@ export function ProjectModal({ index, open, shot, onShot, onClose, thumbRef, clo
                 Ver online →
               </a>
             )}
+            {p.app && (
+              <a className="btn ghost" href={p.app} target="_blank" rel="noopener">
+                Baixar app Android
+              </a>
+            )}
             {p.codigo && (
               <a className="btn ghost" href={p.codigo} target="_blank" rel="noopener">
                 Código-fonte

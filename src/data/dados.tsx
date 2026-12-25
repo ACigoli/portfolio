@@ -10,6 +10,8 @@ import matos4 from '../assets/previews/matos-4.jpg'
 import tecnoos1 from '../assets/previews/tecnoos-1.jpg'
 import tecnoos2 from '../assets/previews/tecnoos-2.jpg'
 import tecnoos3 from '../assets/previews/tecnoos-3.jpg'
+import lifeelevaApp1 from '../assets/previews/lifeeleva-app-1.jpg'
+import lifeelevaApp2 from '../assets/previews/lifeeleva-app-2.jpg'
 import lifeeleva1 from '../assets/previews/lifeeleva-1.jpg'
 import lifeeleva2 from '../assets/previews/lifeeleva-2.jpg'
 import lifeeleva3 from '../assets/previews/lifeeleva-3.jpg'
@@ -143,10 +145,10 @@ export const DADOS: Dados = {
       previews: [redecampo1, redecampo2],
     },
     {
-      titulo: 'LifeEleva: finanças pessoais', categorias: ['SaaS', 'Full Stack'], cor: ['#8a8d93', '#121418'],
-      descricao: 'App de finanças pessoais que junta contas, cartões e parcelas, contas fixas, metas e investimentos e mostra quanto sobra até o fim do mês. Plano grátis e Pro, com assinatura e cobrança recorrente pelo Mercado Pago (webhooks), cupons de parceiros e login pelo Supabase.',
-      tags: ['React', 'TypeScript', 'Supabase', 'Node.js', 'Mercado Pago', 'Fly.io', 'Cloudflare'], demo: '', codigo: '',
-      previews: [lifeeleva1, lifeeleva2, lifeeleva3],
+      titulo: 'LifeEleva: finanças e organização pessoal', categorias: ['SaaS', 'Mobile', 'Full Stack'], cor: ['#8a8d93', '#121418'],
+      descricao: 'Sistema de finanças e organização pessoal, no ar em lifeeleva.com e no Android. Junta contas, cartões e parcelas, contas fixas, metas e investimentos e mostra quanto sobra até o fim do mês. O app Android em Flutter é offline-first: as leituras ficam num banco local Drift criptografado com SQLCipher, as gravações entram numa fila que sobe sozinha quando a rede volta, e ele traz widget na tela inicial, desbloqueio por digital, alarme de remédio e a Lau, assistente por comandos de voz. Plano grátis e Pro, com assinatura e cobrança recorrente pelo Mercado Pago (webhooks), cupons de parceiros e login pelo Supabase.',
+      tags: ['React', 'TypeScript', 'Flutter', 'MobX', 'Drift', 'Supabase', 'Node.js', 'Mercado Pago', 'Fly.io', 'Cloudflare'], demo: 'https://lifeeleva.com', codigo: '', app: 'https://lifeeleva.com/baixar-app',
+      previews: [lifeelevaApp1, lifeelevaApp2, lifeeleva2, lifeeleva3, lifeeleva1],
     },
     {
       titulo: 'Portais e bots para comunidades no Discord', categorias: ['Automação', 'Full Stack'], cor: ['#24272d', '#e3142c'],
