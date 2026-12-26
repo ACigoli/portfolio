@@ -54,13 +54,17 @@ export function ProjectModal({ index, open, shot, onShot, onClose, thumbRef, clo
             {p.categorias.join(' · ')}
           </small>
           <h3 style={order(1)}>{p.titulo}</h3>
-          <p style={order(2)}>{p.descricao}</p>
-          <div className="chips" style={{ ...order(3), marginTop: 0 }}>
+          <span className="modal-label" style={order(2)}>O problema</span>
+          <p style={order(2)}>{p.problema}</p>
+          <span className="modal-label" style={order(3)}>A solução</span>
+          <p style={order(3)}>{p.descricao}</p>
+          <span className="modal-label" style={order(4)}>Tecnologias</span>
+          <div className="chips" style={{ ...order(4), marginTop: 0 }}>
             {p.tags.map((t) => (
               <span className="chip" key={t}>{t}</span>
             ))}
           </div>
-          <div className="modal-actions" style={order(4)}>
+          <div className="modal-actions" style={order(5)}>
             {p.demo && (
               <a className="btn" href={p.demo} target="_blank" rel="noopener">
                 Ver online →

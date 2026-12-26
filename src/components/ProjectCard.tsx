@@ -45,10 +45,7 @@ export function ProjectCard({ p, i, revealed, onReveal, onOpen, thumbRef }: Prop
       <div className="card-body">
         <small>{p.categorias.join(' · ')}</small>
         <h3>{p.titulo}</h3>
-        <p>
-          {p.descricao.slice(0, 80)}
-          {p.descricao.length > 80 ? '…' : ''}
-        </p>
+        <p>{p.problema}</p>
       </div>
     </article>
   )

@@ -26,6 +26,9 @@ export interface Projeto {
   categorias: string[]
   /** [cor do brilho, cor de fundo] usadas na arte gerada do card */
   cor: [string, string]
+  /** O problema que o projeto resolve, em uma frase, para quem chega sem contexto. */
+  problema: string
+  /** A solução: o que o sistema faz e como. */
   descricao: string
   tags: string[]
   demo: string
