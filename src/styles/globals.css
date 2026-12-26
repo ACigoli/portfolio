@@ -222,7 +222,7 @@
   .card-body h3{font-size:18px;font-weight:600;margin:6px 0 6px}
   .card-body p{font-size:13px;color:var(--muted)}
 
-  .modal{position:fixed;inset:0;z-index:100;background:rgba(5,6,7,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px}
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(5,6,7,.9);display:none;align-items:center;justify-content:center;padding:24px}
   .modal.open{display:flex;animation:fade .35s}
   .modal-box{background:var(--bg2);border:1px solid var(--line);max-width:760px;width:100%;max-height:90vh;overflow:auto;position:relative}
   .modal-box .thumb{aspect-ratio:16/8}

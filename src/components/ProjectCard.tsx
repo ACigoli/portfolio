@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { useInView } from '../hooks/useInView'
 import { useTilt } from '../hooks/useTilt'
-import { cx, mergeRefs } from '../lib/utils'
+import { cx, mergeRefs, preDecode } from '../lib/utils'
 import type { Projeto } from '../types'
 import { OpenArrow } from './icons'
 import { ProjectArt } from './ProjectArt'
@@ -32,6 +32,8 @@ export function ProjectCard({ p, i, revealed, onReveal, onOpen, thumbRef }: Prop
       className={cx('card reveal', `d${(i % 3) + 1}`, (revealed || inView) && 'in')}
       tabIndex={0}
       onClick={() => onOpen(i)}
+      onPointerEnter={() => preDecode(cover)}
+      onFocus={() => preDecode(cover)}
       onKeyDown={(e) => e.key === 'Enter' && onOpen(i)}
     >
       <div className="thumb" ref={thumbRef}>

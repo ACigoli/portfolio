@@ -21,3 +21,21 @@ export function scrollToTop() {
   history.replaceState(null, '', location.pathname)
   scrollTo({ top: 0, behavior: 'smooth' })
 }
+
+const decoded = new Map<string, Promise<void>>()
+
+/**
+ * Decodifica a imagem antes de ela aparecer. Sem isso, a primeira abertura do modal
+ * decodifica o JPEG no meio da animação e trava a tela por centenas de milissegundos.
+ */
+export function preDecode(src: string | undefined): Promise<void> {
+  if (!src) return Promise.resolve()
+  let p = decoded.get(src)
+  if (!p) {
+    const img = new Image()
+    img.src = src
+    p = img.decode().catch(() => {})
+    decoded.set(src, p)
+  }
+  return p
+}

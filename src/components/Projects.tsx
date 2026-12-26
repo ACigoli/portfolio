@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { createPortal, flushSync } from 'react-dom'
 import { DADOS } from '../data/dados'
 import { useMediaQuery } from '../hooks/useMediaQuery'
-import { cx, pad2 } from '../lib/utils'
+import { cx, pad2, preDecode } from '../lib/utils'
 import { ProjectCard } from './ProjectCard'
 import { ProjectModal } from './ProjectModal'
 import { Reveal } from './Reveal'
@@ -110,6 +110,15 @@ export function Projects() {
   const openModal = (i: number) => {
     if (busy.current || modal.open) return
     busy.current = true
+    const shots = DADOS.projetos[i].previews ?? []
+    // Espera a imagem ficar pronta (no máximo 400 ms) para a animação não engasgar.
+    Promise.race([preDecode(shots[0]), new Promise((r) => setTimeout(r, 400))]).then(() => {
+      preDecode(shots[1])
+      start(i)
+    })
+  }
+
+  const start = (i: number) => {
     const src = thumbs.current.get(i) ?? null
     source.current = src
     if (src) src.style.viewTransitionName = HERO
@@ -117,8 +126,11 @@ export function Projects() {
       if (src) src.style.viewTransitionName = ''
       flushSync(() => setModal({ index: i, open: true, shot: 0 }))
       if (modalThumb.current) modalThumb.current.style.viewTransitionName = HERO
+    }, () => {
+      clearNames()
+      // Foco só depois da animação: no meio dela, força recálculo de layout e engasga.
       closeBtn.current?.focus({ preventScroll: true })
-    }, clearNames)
+    })
   }
 
   const closeModal = useCallback(() => {
@@ -128,12 +140,11 @@ export function Projects() {
     withViewTransition(() => {
       if (modalThumb.current) modalThumb.current.style.viewTransitionName = ''
       flushSync(() => setModal((m) => ({ ...m, open: false })))
-      const src = source.current
-      if (src) {
-        src.style.viewTransitionName = HERO
-        src.closest<HTMLElement>('.card')?.focus({ preventScroll: true })
-      }
-    }, clearNames)
+      if (source.current) source.current.style.viewTransitionName = HERO
+    }, () => {
+      clearNames()
+      source.current?.closest<HTMLElement>('.card')?.focus({ preventScroll: true })
+    })
   }, [modal.open])
 
   useEffect(() => {
@@ -219,7 +230,11 @@ export function Projects() {
         index={modal.index}
         open={modal.open}
         shot={modal.shot}
-        onShot={(shot) => setModal((m) => ({ ...m, shot }))}
+        onShot={(shot) => {
+          const shots = DADOS.projetos[modal.index].previews ?? []
+          preDecode(shots[shot + 1])
+          preDecode(shots[shot]).then(() => setModal((m) => ({ ...m, shot })))
+        }}
         onClose={closeModal}
         thumbRef={modalThumb}
         closeRef={closeBtn}
