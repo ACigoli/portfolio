@@ -111,8 +111,8 @@ export function Projects() {
     if (busy.current || modal.open) return
     busy.current = true
     const shots = DADOS.projetos[i].previews ?? []
-    // Espera a imagem ficar pronta (no máximo 400 ms) para a animação não engasgar.
-    Promise.race([preDecode(shots[0]), new Promise((r) => setTimeout(r, 400))]).then(() => {
+    // Espera a imagem ficar pronta (no máximo 150 ms) para a animação não engasgar.
+    Promise.race([preDecode(shots[0]), new Promise((r) => setTimeout(r, 150))]).then(() => {
       preDecode(shots[1])
       start(i)
     })
