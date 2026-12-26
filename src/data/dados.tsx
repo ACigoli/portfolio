@@ -15,6 +15,11 @@ import lifeelevaApp2 from '../assets/previews/lifeeleva-app-2.jpg'
 import lifeeleva1 from '../assets/previews/lifeeleva-1.jpg'
 import lifeeleva2 from '../assets/previews/lifeeleva-2.jpg'
 import lifeeleva3 from '../assets/previews/lifeeleva-3.jpg'
+import lbeauty1 from '../assets/previews/lbeauty-1.jpg'
+import lbeauty2 from '../assets/previews/lbeauty-2.jpg'
+import lbeauty3 from '../assets/previews/lbeauty-3.jpg'
+import lbeauty4 from '../assets/previews/lbeauty-4.jpg'
+import lbeauty5 from '../assets/previews/lbeauty-5.jpg'
 import redecampo1 from '../assets/previews/redecampo-1.jpg'
 import redecampo2 from '../assets/previews/redecampo-2.jpg'
 import comunidades1 from '../assets/previews/comunidades-1.jpg'
@@ -153,6 +158,13 @@ export const DADOS: Dados = {
       descricao: 'Sistema de finanças e organização pessoal, no ar em lifeeleva.com e no Android. Junta contas, cartões e parcelas, contas fixas, metas e investimentos e mostra quanto sobra até o fim do mês. O app Android em Flutter é offline-first: as leituras ficam num banco local Drift criptografado com SQLCipher, as gravações entram numa fila que sobe sozinha quando a rede volta, e ele traz widget na tela inicial, desbloqueio por digital, alarme de remédio e a Lau, assistente por comandos de voz. Plano grátis e Pro, com assinatura e cobrança recorrente pelo Mercado Pago (webhooks), cupons de parceiros e login pelo Supabase.',
       tags: ['React', 'TypeScript', 'Flutter', 'MobX', 'Drift', 'Supabase', 'Node.js', 'Mercado Pago', 'Fly.io', 'Cloudflare'], demo: 'https://lifeeleva.com', codigo: '', app: 'https://lifeeleva.com/baixar-app',
       previews: [lifeelevaApp1, lifeelevaApp2, lifeeleva2, lifeeleva3, lifeeleva1],
+    },
+    {
+      titulo: 'L Beauty: site para estúdio de beleza', categorias: ['IA', 'Front-end'], cor: ['#631d38', '#1a0a10'],
+      problema: 'Antes de marcar unhas, cílios ou sobrancelhas, a cliente quer saber se a cor combina com ela e quando a profissional atende na sua cidade, e isso vira uma longa troca de mensagens.',
+      descricao: 'Site com identidade visual própria para um estúdio de unhas, cílios e sobrancelhas. O provador virtual pinta o esmalte numa mão de exemplo ou numa foto da própria cliente: um modelo de detecção de mãos (TensorFlow.js) roda num Web Worker, no próprio aparelho, e a foto nunca sai do celular. Também tem comparador de efeitos de cílios e sobrancelhas, monograma 3D em vidro com Three.js, agenda em que cada dia atende uma cidade, com os horários livres, e pedido de horário que vira uma mensagem pronta no WhatsApp. Versão demonstrativa, com agenda fictícia.',
+      tags: ['JavaScript', 'Vite', 'Three.js', 'GSAP', 'TensorFlow.js', 'Web Workers', 'Cloudflare Workers'], demo: 'https://lbeauty.cigoli.workers.dev', codigo: 'https://github.com/ACigoli/lbeauty',
+      previews: [lbeauty1, lbeauty2, lbeauty3, lbeauty4, lbeauty5],
     },
     {
       titulo: 'Portais e bots para comunidades no Discord', categorias: ['Automação', 'Full Stack'], cor: ['#24272d', '#e3142c'],
